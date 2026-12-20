@@ -5,7 +5,11 @@ set -uo pipefail
 input=$(cat)
 # Already continuing because of this hook: don't loop forever.
 [ "$(jq -r '.stop_hook_active // false' <<<"$input")" = "true" ] && exit 0
-cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+# Run where Claude is working: in a worktree, .cwd is the worktree, while
+# CLAUDE_PROJECT_DIR stays at the checkout the session started in.
+dir=$(jq -r '.cwd // empty' <<<"$input")
+cd "${dir:-${CLAUDE_PROJECT_DIR:-.}}" || exit 0
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
 # Nothing changed (questions, reviews, planning): skip.
 [ -z "$(git status --porcelain 2>/dev/null)" ] && exit 0
 command -v just >/dev/null 2>&1 || exit 0

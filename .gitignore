@@ -9,6 +9,7 @@ result
 result-*
 
 # Agent local state (personal, per machine)
+.claude/worktrees/
 .claude/settings.local.json
 CLAUDE.local.md
 
