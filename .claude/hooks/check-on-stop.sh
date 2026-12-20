@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stop hook: when Claude finishes a turn with uncommitted changes, run `just check`.
+# On failure, exit 2 so Claude sees the output and keeps working to fix it.
+set -uo pipefail
+input=$(cat)
+# Already continuing because of this hook: don't loop forever.
+[ "$(jq -r '.stop_hook_active // false' <<<"$input")" = "true" ] && exit 0
+cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+# Nothing changed (questions, reviews, planning): skip.
+[ -z "$(git status --porcelain 2>/dev/null)" ] && exit 0
+command -v just >/dev/null 2>&1 || exit 0
+if ! out=$(just check 2>&1); then
+  {
+    echo "just check failed. Fix the cause (don't weaken the check), then finish."
+    echo "$out" | tail -40
+  } >&2
+  exit 2
+fi
+exit 0

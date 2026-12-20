@@ -1,0 +1,3 @@
+# Gitignored files to copy into each new git worktree (Claude Code reads this).
+# Keep it to local config that a fresh checkout can't recreate.
+.env
