@@ -30,7 +30,7 @@ Then:
 | `.claude/settings.json` | Allows `just`, asks before CI/flake/instruction edits, wires the hooks |
 | `.claude/hooks/` | Format on edit; `just check` before Claude finishes a turn |
 | `.pipeline/` | Committed state of the `/pipeline` skill |
-| `docs/adr/` | Architecture decision records |
+| `docs/adr/` | Architecture decision records; `just adr <title>` starts a new one |
 | `.worktreeinclude` | Gitignored files copied into new worktrees |
 | `.github/workflows/ci.yml` | Runs `nix develop --command just check` |
 
