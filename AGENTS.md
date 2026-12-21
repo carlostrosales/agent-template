@@ -38,7 +38,7 @@ is missing, add it to `flake.nix`; don't install it globally.
 
 - Non-trivial work follows the pipeline: `/pipeline` (spec, plan, build, verify, review, ship).
   Its artifacts live in `.pipeline/` and are committed with the code.
-- Architectural decisions get an ADR in `docs/adr/` (copy `0000-template.md`).
+- Architectural decisions get an ADR in `docs/adr/` (run `just adr <title>`).
 - Small, focused commits. Conventional commit messages (`feat:`, `fix:`, `docs:` ...).
 - Write or update tests with the change, not after it.
 
