@@ -11,6 +11,7 @@ gh repo create my-project --template carlostrosales/agent-template --private --c
 cd my-project
 direnv allow          # loads the Nix dev shell
 just check            # should pass on a fresh copy
+just github-setup     # branch protection + merge settings (GitHub doesn't copy them)
 ```
 
 Then:

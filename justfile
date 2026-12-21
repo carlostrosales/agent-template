@@ -43,3 +43,7 @@ test:
 # Everything CI runs. Must pass before a task is done.
 check: fmt-check lint test
     @echo "check: ok"
+
+# One-time GitHub settings for a new repo (ruleset, merge options). Not copied by templates.
+github-setup:
+    scripts/github-setup.sh
