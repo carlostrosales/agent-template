@@ -27,6 +27,10 @@ fmt-check:
 lint:
     find . -name '*.sh' -not -path './.direnv/*' -not -path './.git/*' -print0 | xargs -0 -r shellcheck
 
+# Check that required tools are on PATH
+doctor:
+    @scripts/doctor.sh
+
 # Run the test suite
 test:
     @echo "test: no tests yet"
