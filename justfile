@@ -31,9 +31,14 @@ lint:
 doctor:
     @scripts/doctor.sh
 
+# Create the next ADR from the template, e.g. just adr Use Postgres for storage
+[positional-arguments]
+adr +title:
+    @scripts/adr.sh "$@"
+
 # Run the test suite
 test:
-    @echo "test: no tests yet"
+    @for t in scripts/test-*.sh; do "$t"; done
 
 # Everything CI runs. Must pass before a task is done.
 check: fmt-check lint test
