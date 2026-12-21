@@ -33,3 +33,10 @@ Then:
 | `docs/adr/` | Architecture decision records |
 | `.worktreeinclude` | Gitignored files copied into new worktrees |
 | `.github/workflows/ci.yml` | Runs `nix develop --command just check` |
+
+## Troubleshooting
+
+- **The dev shell doesn't load when you `cd` in.** direnv blocks a new or changed
+  `.envrc` until you approve it: run `direnv allow`.
+- **`just: command not found`.** You're outside the dev shell; `just` comes from
+  `flake.nix`, not your global install. Run `direnv allow`, or `nix develop` by hand.
