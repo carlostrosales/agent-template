@@ -41,13 +41,31 @@ is missing, add it to `flake.nix`; don't install it globally.
 - Architectural decisions get an ADR in `docs/adr/` (run `just adr <title>`).
 - Small, focused commits. Conventional commit messages (`feat:`, `fix:`, `docs:` ...).
 - Write or update tests with the change, not after it.
+- Every change reaches `main` through a pull request. Work on a branch (worktrees and
+  cloud sessions already do) and run `just check`. Then **ask for approval**; once given,
+  push the branch and open the PR with `gh pr create --fill`. Never push to `main`
+  directly. CI (`just check`) runs on every PR from `.github/workflows/ci.yml`.
+  Branch protection and Codex review are GitHub settings, not files: they apply only
+  after `just github-setup` has been run and Codex review is enabled for the repo.
+  Check with `gh api repos/{owner}/{repo}/rulesets` before relying on them.
 
 ## Boundaries
 
 - Never commit secrets. Real values go in `.env` (gitignored); document keys in `.env.example`.
 - Ask before changing `.github/workflows/`, `flake.nix`/`flake.lock`, or this file.
-- Never push, merge or deploy without explicit approval.
+- Never push anything (branches, tags or other refs), open or merge a PR, or deploy
+  without explicit approval.
 - Don't edit generated files. <!-- TODO: list them, if any. -->
+
+## Code Review Rules
+
+Reviewers (Codex on GitHub, `/codex:review`, the `code-reviewer` agent) flag:
+
+- Behaviour changes without a matching test change.
+- Anything that weakens `just check`, CI, hooks or `.claude/settings.json` rules.
+- Secrets, tokens or real `.env` values in the diff.
+- Shell scripts that would fail shellcheck or break on paths with spaces.
+<!-- TODO: add project-specific rules (data integrity, API compatibility, ...). -->
 
 ## Definition of done
 
